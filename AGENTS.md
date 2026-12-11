@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FormRadar India
+- Data comes from the user's own external Supabase project via `src/lib/supabase.ts` (browser client, publishable key with env fallbacks); Lovable Cloud is not used. Why: user supplied existing tables.
+- Eligibility rules live in `src/lib/eligibility.ts` as pure functions, tested in `src/test/eligibility.test.ts`. Why: keep rules testable and UI-free.
+- Guest profile persists in localStorage key `formradar_guest_profile`; signed-in users also upsert to `student_profiles` by `user_id`.
